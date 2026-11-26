@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background-color: #131311;
+    color: #FAFAFA;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Ambient Glow Backgrounds with ProjectOne subtle lighting */
+.ambient-glow-1 {
+  position: absolute;
+  top: -150px;
+  right: -100px;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(198, 253, 80, 0.08) 0%, rgba(19, 19, 17, 0) 70%);
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+.ambient-glow-2 {
+  position: absolute;
+  top: 1200px;
+  left: -200px;
+  width: 900px;
+  height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(198, 253, 80, 0.05) 0%, rgba(19, 19, 17, 0) 70%);
+  filter: blur(120px);
+  pointer-events: none;
+}
+
+.ambient-glow-3 {
+  position: absolute;
+  top: 3000px;
+  right: -200px;
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(198, 253, 80, 0.06) 0%, rgba(19, 19, 17, 0) 70%);
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #131311;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2A27;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C6FD50;
+}
+
+/* Infinite Logo Marquee Animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-infinite {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-container:hover .animate-marquee-infinite,
+.animate-marquee-infinite:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-infinite {
+    animation-duration: 90s;
+  }
+}
+
